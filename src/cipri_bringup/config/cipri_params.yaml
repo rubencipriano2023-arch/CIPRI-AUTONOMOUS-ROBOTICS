@@ -1,0 +1,97 @@
+# =============================================================================
+# CIPRI Autonomous Robotics - parâmetros dos nós próprios
+# =============================================================================
+
+# ---------------------------- C++ -------------------------------------------
+pid_controller:
+  ros__parameters:
+    global_frame: map
+    robot_frame: base_footprint
+    path_topic: /plan
+    cmd_vel_topic: /cmd_vel_nav
+    control_rate: 20.0
+    lookahead_distance: 0.45      # m
+    goal_tolerance: 0.15          # m
+    max_linear_speed: 0.35        # m/s
+    max_angular_speed: 1.2        # rad/s
+    rotate_in_place_angle: 0.9    # rad - acima disto roda no lugar
+    search_window: 40             # pontos da trajetória
+    linear:
+      kp: 0.8
+      ki: 0.0
+      kd: 0.05
+      integral_limit: 0.5
+    angular:
+      kp: 2.0
+      ki: 0.05
+      kd: 0.15
+      integral_limit: 0.5
+      derivative_filter: 0.3
+
+obstacle_avoidance:
+  ros__parameters:
+    input_cmd_topic: /cmd_vel_nav
+    output_cmd_topic: /cmd_vel
+    scan_topic: /scan
+    control_rate: 20.0
+    stop_distance: 0.40           # m (medido a partir do LiDAR)
+    slow_distance: 0.90           # m
+    front_half_angle: 0.45        # rad
+    side_angle: 1.50              # rad
+    max_linear_speed: 0.35
+    max_angular_speed: 1.2
+    avoid_gain: 1.2
+    explore_when_idle: false      # true = exploração reativa quando não há objetivo
+    explore_speed: 0.22
+    cmd_timeout: 0.5              # s
+    scan_timeout: 1.0             # s
+    use_vision: true
+    vision_slowdown: 0.5
+
+# ---------------------------- Python ----------------------------------------
+astar_planner:
+  ros__parameters:
+    global_frame: map
+    robot_frame: base_footprint
+    inflation_radius: 0.35        # m (raio do robô ~0.29 m + margem)
+    cost_band_radius: 0.70        # m
+    proximity_cost: 3.0
+    occupied_threshold: 65
+    allow_unknown: true
+    unknown_cost: 2.5
+    path_step: 0.10               # m
+    replan_period: 2.0            # s
+    publish_debug_map: true
+
+vision_node:
+  ros__parameters:
+    image_topic: /camera/image_raw
+    min_area: 300.0               # px²
+    close_area_ratio: 0.06        # fracção da imagem
+    horizontal_fov: 1.2           # rad (igual ao sensor no URDF)
+    publish_debug: true
+    process_every_n: 1            # 1 = processa todas as imagens
+
+frontier_explorer:
+  ros__parameters:
+    global_frame: map
+    robot_frame: base_footprint
+    free_threshold: 25            # 0 <= ocupação < 25 => livre
+    min_frontier_size: 8          # células (ignora fronteiras pequenas/ruído)
+    size_weight: 0.02             # m de bónus por célula (prefere fronteiras grandes)
+    min_goal_distance: 0.5        # m
+    blacklist_radius: 0.6         # m
+    goal_timeout: 60.0            # s
+    progress_timeout: 20.0        # s sem se aproximar do alvo => lista negra
+    start_delay: 5.0              # s (dá tempo ao SLAM para publicar o 1.º mapa)
+    update_period: 1.0            # s
+
+mission_node:
+  ros__parameters:
+    global_frame: map
+    # Percurso em S pelo mundo cipri_world: [x1, y1, x2, y2, ...]
+    waypoints: [3.5, -4.5, -4.0, 0.0, 3.5, 0.0, 3.5, 4.0, -4.5, 4.5]
+    loop: false
+    start_delay: 8.0
+    dwell_time: 1.0
+    goal_timeout: 120.0

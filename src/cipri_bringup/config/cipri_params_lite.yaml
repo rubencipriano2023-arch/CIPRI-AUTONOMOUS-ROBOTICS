@@ -1,0 +1,25 @@
+# =============================================================================
+# CIPRI Autonomous Robotics - sobreposição para o MODO LEVE (lite:=true)
+# Só contém os valores que mudam; o resto vem de cipri_params.yaml.
+# =============================================================================
+
+pid_controller:
+  ros__parameters:
+    control_rate: 10.0            # normal: 20.0
+
+obstacle_avoidance:
+  ros__parameters:
+    control_rate: 10.0            # normal: 20.0
+
+astar_planner:
+  ros__parameters:
+    replan_period: 4.0            # normal: 2.0
+    publish_debug_map: false      # normal: true (evita converter e publicar o mapa de custos)
+
+vision_node:
+  ros__parameters:
+    process_every_n: 2            # normal: 1 (processa 1 em cada 2 imagens)
+
+frontier_explorer:
+  ros__parameters:
+    update_period: 2.0            # normal: 1.0

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>cipri_bringup</name>
+  <version>1.0.0</version>
+  <description>Launch files e parâmetros que integram simulação, SLAM e navegação autónoma do CIPRI.</description>
+  <maintainer email="rubencipriano2023-arch@users.noreply.github.com">Ruben</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>cipri_description</exec_depend>
+  <exec_depend>cipri_gazebo</exec_depend>
+  <exec_depend>cipri_control</exec_depend>
+  <exec_depend>cipri_navigation</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
